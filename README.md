@@ -32,7 +32,13 @@
       - config.php
 /uploads/
       - (используется для LFI или загрузки картинок)
-```    
+```
+## 📊 Таблицы БД
+```
+users (id, email, password_hash, is_admin, created_at).
+events (id, title, description, date, price, location, organizer_id).
+orders (id, user_id, event_id, tickets_count, total_price, status).
+```
 ## 🛠️ Реализованные уязвимости
 - LFI (Local File Inclusion)
 - IDOR (Insecure Direct Object Reference)
