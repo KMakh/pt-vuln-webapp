@@ -44,3 +44,5 @@ orders (id, user_id, event_id, tickets_count, total_price, status).
 - IDOR (Insecure Direct Object Reference)
 - SSRF (Server-Side Request Forgery)
 
+## 🚀 Как развернуть
+потом
