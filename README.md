@@ -8,12 +8,12 @@
 
 ## 📂 Структура проекта
 /public/
-    * index.php
-    * login.php
-    * register.php
-    * event.php
-    * order.php
-    * admin/
+    - index.php
+    - login.php
+    - register.php
+    - event.php
+    - order.php
+    - admin/
         * dashboard.php
         * add_event.php
         * edit_event.php
