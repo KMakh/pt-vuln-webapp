@@ -7,6 +7,7 @@
 *Минимальная шаблонизация (простые include'ы)
 
 ## 📂 Структура проекта
+```
 /public/
 - index.php
 - login.php
@@ -37,3 +38,4 @@
 - LFI (Local File Inclusion)
 - IDOR (Insecure Direct Object Reference)
 - SSRF (Server-Side Request Forgery)
+```
