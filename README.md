@@ -1,5 +1,3 @@
-![image](https://github.com/user-attachments/assets/a32c323b-620d-48a6-bbf4-ea79def9285b)# PHP-non-binary-hack
-
 ## Стек:
 * PHP 8.0+
 * MySQL
