@@ -11,6 +11,11 @@
       - register.php
       - event.php
       - order.php
+      - page.php               ← LFI-лоадер
+      - pages/                 ← папка со всеми статическими страницами
+             - about.php
+             - faq.php
+             - contacts.php
       - admin/
              * dashboard.php
              * add_event.php
@@ -29,7 +34,7 @@
 /config/
       - config.php
 /uploads/
-      - (используется для LFI или загрузки картинок)
+      
 ```
 ## 📊 Таблицы БД
 ```
