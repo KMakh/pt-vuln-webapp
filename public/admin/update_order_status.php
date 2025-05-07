@@ -8,7 +8,7 @@ $auth = Auth::getInstance();
 
 // Check if user is logged in and is an admin
 if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
-    header('Location: /login.php');
+    header('Location: ' . SITE_URL . '/login.php');
     exit;
 }
 
@@ -37,6 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Redirect back to dashboard
-header('Location: /admin/dashboard.php');
+header('Location: ' . SITE_URL . '/admin/dashboard.php');
 exit;
 ?>

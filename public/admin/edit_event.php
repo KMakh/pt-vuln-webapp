@@ -9,7 +9,7 @@ $auth = Auth::getInstance();
 
 // Check if user is logged in and is an admin
 if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
-    header('Location: /login.php');
+    header('Location: ' . SITE_URL . '/login.php');
     exit;
 }
 
@@ -17,7 +17,7 @@ if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
 $eventId = $_GET['id'] ?? null;
 
 if (!$eventId) {
-    header('Location: /admin/dashboard.php');
+    header('Location: ' . SITE_URL . '/admin/dashboard.php');
     exit;
 }
 
@@ -28,7 +28,7 @@ if (!$event) {
     $alertType = 'danger';
     $alertMessage = 'Event not found';
     include __DIR__ . '/../../templates/header.php';
-    echo "<div class='container'><p>Event not found. <a href='/admin/dashboard.php'>Return to dashboard</a></p></div>";
+    echo "<div class='container'><p>Event not found. <a href='" . SITE_URL . "/admin/dashboard.php'>Return to dashboard</a></p></div>";
     include __DIR__ . '/../../templates/footer.php';
     exit;
 }
@@ -95,7 +95,7 @@ include __DIR__ . '/../../templates/header.php';
     
     <div class="card">
         <div class="card-body">
-            <form method="post" action="/admin/edit_event.php?id=<?php echo $eventId; ?>">
+            <form method="post" action="<?php echo SITE_URL; ?>/admin/edit_event.php?id=<?php echo $eventId; ?>">
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" class="form-control" id="title" name="title" required
@@ -128,9 +128,9 @@ include __DIR__ . '/../../templates/header.php';
                 </div>
                 
                 <div class="d-flex justify-content-between">
-                    <a href="/admin/dashboard.php" class="btn btn-secondary">Cancel</a>
+                    <a href="<?php echo SITE_URL; ?>/admin/dashboard.php" class="btn btn-secondary">Cancel</a>
                     <div>
-                        <a href="/event.php?id=<?php echo $eventId; ?>" class="btn btn-info me-2">View Event</a>
+                        <a href="<?php echo SITE_URL; ?>/event.php?id=<?php echo $eventId; ?>" class="btn btn-info me-2">View Event</a>
                         <button type="submit" class="btn btn-primary">Update Event</button>
                     </div>
                 </div>

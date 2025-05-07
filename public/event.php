@@ -7,7 +7,7 @@ require_once __DIR__ . '/../src/Event.php';
 $eventId = $_GET['id'] ?? null;
 
 if (!$eventId) {
-    header('Location: /index.php');
+    header('Location: ' . SITE_URL . '/index.php');
     exit;
 }
 
@@ -18,7 +18,7 @@ if (!$event) {
     $alertType = 'danger';
     $alertMessage = 'Event not found';
     include __DIR__ . '/../templates/header.php';
-    echo "<div class='container'><p>Event not found. <a href='/index.php'>Return to events list</a></p></div>";
+    echo "<div class='container'><p>Event not found. <a href='" . SITE_URL . "/index.php'>Return to events list</a></p></div>";
     include __DIR__ . '/../templates/footer.php';
     exit;
 }

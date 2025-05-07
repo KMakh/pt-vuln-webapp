@@ -10,7 +10,7 @@ $auth = Auth::getInstance();
 
 // Check if user is logged in and is an admin
 if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
-    header('Location: /login.php');
+    header('Location: ' . SITE_URL . '/login.php');
     exit;
 }
 
@@ -34,7 +34,7 @@ include __DIR__ . '/../../templates/header.php';
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="m-0">Events Management</h5>
-                    <a href="/admin/add_event.php" class="btn btn-sm btn-primary">Add New Event</a>
+                    <a href="<?php echo SITE_URL; ?>/admin/add_event.php" class="btn btn-sm btn-primary">Add New Event</a>
                 </div>
                 <div class="card-body">
                     <p>Total Events: <strong><?php echo count($events); ?></strong></p>
@@ -79,8 +79,8 @@ include __DIR__ . '/../../templates/header.php';
                         <td><?php echo htmlspecialchars($event['location']); ?></td>
                         <td><?php echo number_format($event['price'], 0, '.', ' '); ?> ₽</td>
                         <td>
-                            <a href="/event.php?id=<?php echo $event['id']; ?>" class="btn btn-sm btn-info">View</a>
-                            <a href="/admin/edit_event.php?id=<?php echo $event['id']; ?>" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="<?php echo SITE_URL; ?>/event.php?id=<?php echo $event['id']; ?>" class="btn btn-sm btn-info">View</a>
+                            <a href="<?php echo SITE_URL; ?>/admin/edit_event.php?id=<?php echo $event['id']; ?>" class="btn btn-sm btn-warning">Edit</a>
                         </td>
                     </tr>
                     <?php endforeach; ?>
@@ -124,21 +124,21 @@ include __DIR__ . '/../../templates/header.php';
                                 </button>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <form method="post" action="update_order_status.php">
+                                        <form method="post" action="<?php echo SITE_URL; ?>/admin/update_order_status.php">
                                             <input type="hidden" name="order_id" value="<?php echo $order['id']; ?>">
                                             <input type="hidden" name="status" value="completed">
                                             <button type="submit" class="dropdown-item">Completed</button>
                                         </form>
                                     </li>
                                     <li>
-                                        <form method="post" action="update_order_status.php">
+                                        <form method="post" action="<?php echo SITE_URL; ?>/admin/update_order_status.php">
                                             <input type="hidden" name="order_id" value="<?php echo $order['id']; ?>">
                                             <input type="hidden" name="status" value="pending">
                                             <button type="submit" class="dropdown-item">Pending</button>
                                         </form>
                                     </li>
                                     <li>
-                                        <form method="post" action="update_order_status.php">
+                                        <form method="post" action="<?php echo SITE_URL; ?>/admin/update_order_status.php">
                                             <input type="hidden" name="order_id" value="<?php echo $order['id']; ?>">
                                             <input type="hidden" name="status" value="cancelled">
                                             <button type="submit" class="dropdown-item">Cancelled</button>

@@ -7,7 +7,7 @@ $auth = Auth::getInstance();
 
 // Check if user is logged in and is an admin
 if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
-    header('Location: /login.php');
+    header('Location: ' . SITE_URL . '/login.php');
     exit;
 }
 
@@ -67,7 +67,7 @@ include __DIR__ . '/../../templates/header.php';
     
     <div class="card mb-4">
         <div class="card-body">
-            <form method="post" action="/admin/check_image.php">
+            <form method="post" action="<?php echo SITE_URL; ?>/admin/check_image.php">
                 <div class="mb-3">
                     <label for="image_url" class="form-label">Image URL</label>
                     <input type="url" class="form-control" id="image_url" name="image_url" required
@@ -92,7 +92,7 @@ include __DIR__ . '/../../templates/header.php';
     <?php endif; ?>
     
     <div class="mt-3">
-        <a href="/admin/dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="<?php echo SITE_URL; ?>/admin/dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
     </div>
 </div>
 

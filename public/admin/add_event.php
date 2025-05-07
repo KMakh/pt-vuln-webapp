@@ -9,7 +9,7 @@ $auth = Auth::getInstance();
 
 // Check if user is logged in and is an admin
 if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
-    header('Location: /login.php');
+    header('Location: ' . SITE_URL . '/login.php');
     exit;
 }
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $alertMessage = $result['message'];
             
             // Redirect to event page
-            header('Location: /event.php?id=' . $result['event_id']);
+            header('Location: ' . SITE_URL . '/event.php?id=' . $result['event_id']);
             exit;
         } else {
             $alertType = 'danger';
@@ -79,7 +79,7 @@ include __DIR__ . '/../../templates/header.php';
     
     <div class="card">
         <div class="card-body">
-            <form method="post" action="/admin/add_event.php">
+            <form method="post" action="<?php echo SITE_URL; ?>/admin/add_event.php">
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" class="form-control" id="title" name="title" required
@@ -112,7 +112,7 @@ include __DIR__ . '/../../templates/header.php';
                 </div>
                 
                 <div class="d-flex justify-content-between">
-                    <a href="/admin/dashboard.php" class="btn btn-secondary">Cancel</a>
+                    <a href="<?php echo SITE_URL; ?>/admin/dashboard.php" class="btn btn-secondary">Cancel</a>
                     <button type="submit" class="btn btn-primary">Create Event</button>
                 </div>
             </form>
