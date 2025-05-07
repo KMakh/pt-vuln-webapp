@@ -46,6 +46,7 @@ orders (id, user_id, event_id, tickets_count, total_price, status).
 - LFI (Local File Inclusion)
 - IDOR (Insecure Direct Object Reference)
 - SSRF (Server-Side Request Forgery)
-
+- RFI ()
+- SQL - инъекция ради кайфа
 ## 🚀 Как развернуть
 потом
