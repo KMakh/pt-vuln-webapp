@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    ports:
+      - '8080:80'
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    restart: on-failure
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=event_booking
+      - MYSQL_USER=eventuser
+      - MYSQL_PASSWORD=eventpass
+
+  db:
+    image: mysql:8.0
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: event_booking
+      MYSQL_USER: eventuser
+      MYSQL_PASSWORD: eventpass
+      MYSQL_ROOT_PASSWORD: rootpassword
+
+volumes:
+  mysql_data:

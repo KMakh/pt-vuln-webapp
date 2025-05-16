@@ -34,7 +34,7 @@
 /config/
       - config.php
 /uploads/
-      
+
 ```
 ## 📊 Таблицы БД
 ```
@@ -48,5 +48,16 @@ orders (id, user_id, event_id, tickets_count, total_price, status).
 - SSRF (Server-Side Request Forgery)
 - RFI (Remote File Inclusion)
 - SQL - инъекция ради кайфа
-## 🚀 Как развернуть
-потом
+
+## Как развернуть
+
+### Docker Setup
+
+1. Установите Docker и Docker Compose
+2. Клонируйте репозиторий
+3. Запустите контейнеры:
+```
+docker-compose up -d
+```
+4. База данных инициализируется автоматически при запуске контейнера
+5. Приложение доступно по адресу: http://localhost:8080
