@@ -57,7 +57,7 @@ orders (id, user_id, event_id, tickets_count, total_price, status).
 2. Клонируйте репозиторий
 3. Запустите контейнеры:
 ```
-docker-compose up -d
+docker compose up -d
 ```
 4. База данных инициализируется автоматически при запуске контейнера
 5. Приложение доступно по адресу: http://localhost:8080
