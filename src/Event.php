@@ -25,11 +25,12 @@ class Event
     public function searchEvents($searchTerm)
     {
         // VULNERABLE CODE: Direct concatenation of user input into SQL query
-        $sql = "SELECT e.*, u.email as organizer_email FROM events e
+        // The events table has 7 columns (id, title, description, date, price, location, organizer_id)
+        // plus organizer_email from the users table = 8 columns total
+        $sql = "SELECT e.id, e.title, e.description, e.date, e.price, e.location, e.organizer_id, u.email as organizer_email
+                FROM events e
                 LEFT JOIN users u ON e.organizer_id = u.id
                 WHERE e.title LIKE '%" . $searchTerm . "%'";
-
-        // Simplified WHERE clause for easier SQL injection
 
         return $this->db->fetchAll($sql);
     }
