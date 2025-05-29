@@ -1,8 +1,15 @@
 FROM php:8.0-apache
 
-# Install PDO MySQL driver and MySQL client
-RUN apt-get update && apt-get install -y default-mysql-client
-RUN docker-php-ext-install pdo_mysql
+# Install PDO MySQL driver, MySQL client, and other dependencies
+RUN apt-get update && apt-get install -y \
+    default-mysql-client \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    zip \
+    unzip \
+    git
+RUN docker-php-ext-install pdo_mysql gd
 
 # Enable Apache rewrite module
 RUN a2enmod rewrite
