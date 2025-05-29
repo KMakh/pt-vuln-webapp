@@ -18,18 +18,18 @@ class Event
             $sql .= " LIMIT ? OFFSET ?";
             return $this->db->fetchAll($sql, [$limit, $offset]);
         }
-
         return $this->db->fetchAll($sql);
-    }    // Vulnerable search function with SQL injection
+    }
+
+    // Vulnerable search function with SQL injection
     public function searchEvents($searchTerm)
     {
         // VULNERABLE CODE: Direct concatenation of user input into SQL query
         $sql = "SELECT e.*, u.email as organizer_email FROM events e
                 LEFT JOIN users u ON e.organizer_id = u.id
-                WHERE e.title LIKE '%" . $searchTerm . "%'
-                OR e.description LIKE '%" . $searchTerm . "%'
-                OR e.location LIKE '%" . $searchTerm . "%'
-                ORDER BY e.date DESC";
+                WHERE e.title LIKE '%" . $searchTerm . "%'";
+
+        // Simplified WHERE clause for easier SQL injection
 
         return $this->db->fetchAll($sql);
     }
