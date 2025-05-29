@@ -20,8 +20,7 @@ class Event
         }
 
         return $this->db->fetchAll($sql);
-    }
-    // Vulnerable search function with SQL injection
+    }    // Vulnerable search function with SQL injection
     public function searchEvents($searchTerm)
     {
         // VULNERABLE CODE: Direct concatenation of user input into SQL query
@@ -31,12 +30,6 @@ class Event
                 OR e.description LIKE '%" . $searchTerm . "%'
                 OR e.location LIKE '%" . $searchTerm . "%'
                 ORDER BY e.date DESC";
-
-        // For debugging - add a comment with the executed SQL query
-        // (makes it easier for users to understand the vulnerability)
-        if (isset($_GET['debug']) && $_GET['debug'] == 1) {
-            echo '<!-- SQL Query: ' . htmlspecialchars($sql) . ' -->';
-        }
 
         return $this->db->fetchAll($sql);
     }
