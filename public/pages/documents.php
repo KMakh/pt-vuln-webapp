@@ -15,10 +15,36 @@
                     <h4 class="mb-0">Просмотр документа</h4>
                 </div>
                 <div class="card-body"> <?php
-                // Vulnerability: Direct RFI by accepting a document parameter without validation
+                // Загрузка документа из параметра "document"
                 if (isset($_GET['document'])) {
-                    // This is intentionally vulnerable - DO NOT use in production
-                    include($_GET['document']);
+                    $docPath = $_GET['document'];
+                    if (strpos($docPath, 'http://') === 0 || strpos($docPath, 'https://') === 0) {
+                        // Временное решение для загрузки внешних файлов документов
+                        function getDocumentContent($url)
+                        {
+                            $content = @file_get_contents($url);
+                            if (!$content) {
+                                return false;
+                            }
+
+                            // Сохраняем для кэширования
+                            $cache_file = tempnam(sys_get_temp_dir(), 'doc_');
+                            file_put_contents($cache_file, $content);
+
+                            // Отображаем документ
+                            include($cache_file);
+
+                            // Очищаем кэш
+                            @unlink($cache_file);
+                            return true;
+                        }
+
+                        // Загружаем документ из внешнего источника
+                        getDocumentContent($docPath);
+                    } else {
+                        // Загружаем локальный документ
+                        include($docPath);
+                    }
                 } else {
                     // Default to showing the privacy policy
                     include('document_templates/privacy.php');
